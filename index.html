@@ -64,25 +64,57 @@
                 <stop offset="0%" stop-color="#2563eb" stop-opacity="0.8"/>
                 <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.8"/>
               </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
             </defs>
-            <g class="circuit-traces" stroke="rgba(56, 189, 248, 0.4)" stroke-width="2" fill="none">
-              <path d="M 50,50 L 150,50 L 200,100 L 350,100" />
-              <path d="M 350,300 L 250,300 L 200,250 L 50,250" />
-              <path d="M 100,350 L 100,200 L 150,150 L 300,150" />
-              <circle cx="150" cy="50" r="4" fill="#38bdf8" class="node-glow" />
-              <circle cx="200" cy="100" r="4" fill="#2563eb" class="node-glow" />
-              <circle cx="250" cy="300" r="4" fill="#38bdf8" class="node-glow" />
-              <circle cx="150" cy="150" r="4" fill="#38bdf8" class="node-glow" />
+            <g class="circuit-traces" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1.5" fill="none" filter="url(#glow)">
+              <!-- Main board traces -->
+              <path d="M 20,20 L 120,20 L 160,60 L 300,60" />
+              <path d="M 380,380 L 280,380 L 240,340 L 100,340" />
+              <path d="M 380,20 L 380,120 L 320,180 L 320,300" />
+              <path d="M 20,380 L 20,280 L 80,220 L 80,100" />
+
+              <!-- Cross connections -->
+              <path d="M 160,60 L 160,180 L 220,240" />
+              <path d="M 240,340 L 240,220 L 180,160" />
+
+              <!-- Component pads -->
+              <rect x="150" y="170" width="20" height="20" rx="2" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" />
+              <rect x="230" y="210" width="20" height="20" rx="2" fill="rgba(37, 99, 235, 0.2)" stroke="#2563eb" />
+
+              <circle cx="120" cy="20" r="3" fill="#38bdf8" class="node-glow" />
+              <circle cx="160" cy="60" r="3" fill="#2563eb" class="node-glow" />
+              <circle cx="280" cy="380" r="3" fill="#38bdf8" class="node-glow" />
+              <circle cx="240" cy="340" r="3" fill="#2563eb" class="node-glow" />
+              <circle cx="380" cy="120" r="3" fill="#38bdf8" class="node-glow" />
+              <circle cx="320" cy="180" r="3" fill="#2563eb" class="node-glow" />
+              <circle cx="20" cy="280" r="3" fill="#38bdf8" class="node-glow" />
+              <circle cx="80" cy="220" r="3" fill="#2563eb" class="node-glow" />
             </g>
             <g class="signal-pulses">
-              <circle cx="0" cy="0" r="5" fill="#60a5fa">
-                <animateMotion path="M 50,50 L 150,50 L 200,100 L 350,100" dur="3s" repeatCount="indefinite" />
+              <circle cx="0" cy="0" r="3" fill="#60a5fa">
+                <animateMotion path="M 20,20 L 120,20 L 160,60 L 300,60" dur="4s" repeatCount="indefinite" />
               </circle>
-              <circle cx="0" cy="0" r="5" fill="#38bdf8">
-                <animateMotion path="M 350,300 L 250,300 L 200,250 L 50,250" dur="4s" repeatCount="indefinite" />
+              <circle cx="0" cy="0" r="3" fill="#38bdf8">
+                <animateMotion path="M 380,380 L 280,380 L 240,340 L 100,340" dur="5s" repeatCount="indefinite" />
               </circle>
-              <circle cx="0" cy="0" r="5" fill="#93c5fd">
-                <animateMotion path="M 100,350 L 100,200 L 150,150 L 300,150" dur="3.5s" repeatCount="indefinite" />
+              <circle cx="0" cy="0" r="3" fill="#93c5fd">
+                <animateMotion path="M 380,20 L 380,120 L 320,180 L 320,300" dur="4.5s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="0" cy="0" r="3" fill="#3b82f6">
+                <animateMotion path="M 20,380 L 20,280 L 80,220 L 80,100" dur="5.5s" repeatCount="indefinite" />
+              </circle>
+              <!-- Secondary pulses -->
+              <circle cx="0" cy="0" r="2" fill="#fff">
+                <animateMotion path="M 160,60 L 160,180 L 220,240" dur="3s" begin="1s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="0" cy="0" r="2" fill="#fff">
+                <animateMotion path="M 240,340 L 240,220 L 180,160" dur="3.5s" begin="2s" repeatCount="indefinite" />
               </circle>
             </g>
           </svg>
