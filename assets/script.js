@@ -86,3 +86,39 @@ const year = document.getElementById("year");
 if (year) {
   year.textContent = String(new Date().getFullYear());
 }
+
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const statusDiv = document.getElementById("form-status");
+    statusDiv.style.color = "#38bdf8";
+    statusDiv.textContent = "Sending message...";
+
+    const formData = {
+      name: document.getElementById("form-name").value,
+      email: document.getElementById("form-email").value,
+      message: document.getElementById("form-message").value
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        statusDiv.style.color = "#4ade80";
+        statusDiv.textContent = data.message;
+        contactForm.reset();
+      } else {
+        statusDiv.style.color = "#f87171";
+        statusDiv.textContent = data.error || "Failed to send message.";
+      }
+    } catch (err) {
+      statusDiv.style.color = "#f87171";
+      statusDiv.textContent = "Network error. Please email directly.";
+    }
+  });
+}

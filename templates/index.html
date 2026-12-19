@@ -41,7 +41,7 @@
     <section class="hero" id="top">
       <div class="container hero-grid" data-reveal>
         <div class="hero-text">
-          <p class="eyebrow">Electronics &amp; Communication Engineering</p>
+          <p class="eyebrow animated-ece">Electronics &amp; Communication Engineering</p>
           <h1>Suraj Mondal</h1>
           <p class="lead">ECE graduate with hands-on experience in embedded systems, IoT, Arduino, ESP8266/ESP32, and Raspberry Pi.</p>
           <div class="hero-actions">
@@ -56,11 +56,39 @@
         </div>
 
         <div class="hero-card" aria-hidden="true">
-          <div class="monogram">SM</div>
-          <span class="float-chip chip-1">Embedded C</span>
-          <span class="float-chip chip-2">IoT</span>
-          <span class="float-chip chip-3">Arduino / ESP32</span>
-          <p class="hero-card-caption">Electronics &amp; Communication Engineering<br>Kalyani, West Bengal</p>
+          <img src="assets/profile.jpg" alt="Suraj Mondal" class="profile-img">
+          <!-- Interactive Circuit SVG Overlay / Animation -->
+          <svg class="circuit-overlay" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2563eb" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.8"/>
+              </linearGradient>
+            </defs>
+            <g class="circuit-traces" stroke="rgba(56, 189, 248, 0.4)" stroke-width="2" fill="none">
+              <path d="M 50,50 L 150,50 L 200,100 L 350,100" />
+              <path d="M 350,300 L 250,300 L 200,250 L 50,250" />
+              <path d="M 100,350 L 100,200 L 150,150 L 300,150" />
+              <circle cx="150" cy="50" r="4" fill="#38bdf8" class="node-glow" />
+              <circle cx="200" cy="100" r="4" fill="#2563eb" class="node-glow" />
+              <circle cx="250" cy="300" r="4" fill="#38bdf8" class="node-glow" />
+              <circle cx="150" cy="150" r="4" fill="#38bdf8" class="node-glow" />
+            </g>
+            <g class="signal-pulses">
+              <circle cx="0" cy="0" r="5" fill="#60a5fa">
+                <animateMotion path="M 50,50 L 150,50 L 200,100 L 350,100" dur="3s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="0" cy="0" r="5" fill="#38bdf8">
+                <animateMotion path="M 350,300 L 250,300 L 200,250 L 50,250" dur="4s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="0" cy="0" r="5" fill="#93c5fd">
+                <animateMotion path="M 100,350 L 100,200 L 150,150 L 300,150" dur="3.5s" repeatCount="indefinite" />
+              </circle>
+            </g>
+          </svg>
+          <span class="float-chip chip-1">⚡ Embedded C &amp; IoT</span>
+          <span class="float-chip chip-2">🔌 ESP32 / Arduino</span>
+          <span class="float-chip chip-3">📡 Wireless Systems</span>
         </div>
       </div>
     </section>
@@ -337,6 +365,25 @@
             <a class="btn btn-outline-light" href="tel:+919674029403">Call</a>
             <a class="btn btn-outline-light" href="assets/Suraj_Mondal_CV.pdf" download>Download CV</a>
           </div>
+
+          <form id="contact-form" class="contact-form" style="margin-top: 32px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+              <div>
+                <label for="form-name" style="display: block; font-size: 13px; margin-bottom: 6px; color: rgba(255,255,255,0.8);">Your Name</label>
+                <input type="text" id="form-name" name="name" required style="width: 100%; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #fff; font-family: inherit; font-size: 15px;" placeholder="John Doe">
+              </div>
+              <div>
+                <label for="form-email" style="display: block; font-size: 13px; margin-bottom: 6px; color: rgba(255,255,255,0.8);">Your Email</label>
+                <input type="email" id="form-email" name="email" required style="width: 100%; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #fff; font-family: inherit; font-size: 15px;" placeholder="john@example.com">
+              </div>
+            </div>
+            <div style="margin-bottom: 16px;">
+              <label for="form-message" style="display: block; font-size: 13px; margin-bottom: 6px; color: rgba(255,255,255,0.8);">Message</label>
+              <textarea id="form-message" name="message" rows="4" required style="width: 100%; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #fff; font-family: inherit; font-size: 15px;" placeholder="Let's discuss an opportunity..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-light" style="width: 100%;">Send Message</button>
+            <div id="form-status" style="margin-top: 12px; font-size: 14px; text-align: center;"></div>
+          </form>
 
           <p class="contact-note">Kalyani, West Bengal, India · Usually replies within a day.</p>
         </div>
